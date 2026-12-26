@@ -1,0 +1,24 @@
+{
+  // Instructions for Cloudflare. Everything is already set up; no changes needed.
+  "name": "wellnaq-website",
+  "compatibility_date": "2026-12-01",
+
+  // 1. Unpack and build the pages
+  "build": { "command": "node build.js" },
+
+  // 2. Publish that folder
+  "assets": {
+    "directory": "./_build/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/*.css", "!/*.js", "!/*.png", "!/*.jpg", "!/*.jpeg", "!/*.webp", "!/*.avif", "!/*.ico"]
+  },
+
+  // 3. The small program that receives enquiry forms and fills in your web address
+  "main": "_build/_worker.js",
+
+  // 4. The database where enquiries are saved
+  "d1_databases": [
+    { "binding": "DB", "database_name": "wellnaq-enquiries", "database_id": "bcae2250-2a21-4b0f-831a-ba1c692a7f40" }
+  ]
+}
